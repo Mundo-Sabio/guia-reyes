@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Reyes Mundo Sabio</title>
+<meta name="description" content="Juguetes que ayudan a crecer, elegidos por las terapeutas de Mundo Sabio. Elige, haz la carta a los Reyes y compártela por WhatsApp.">
+<meta property="og:title" content="Guía de Reyes Mundo Sabio">
+<meta property="og:description" content="Juguetes que ayudan a hablar, pensar y jugar, elegidos por nuestras terapeutas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Mundo de una noche de Reyes: cielo azul noche arriba, papel de carta abajo; guía en rejilla + carta lateral */
+:root{
+  --noche:#16224a; --noche-2:#22336b; --oro:#f2b632; --papel:#fbf6ec; --tinta:#1f2433; --gris:#5d6478;
+  --rojo:#c8423b; --verde:#2f8f6b; --linea:#e6dccb;
+  --display:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Nunito", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--papel);color:var(--tinta);font-family:var(--body);font-size:17px;line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* Cabecera */
+header.cielo{background:radial-gradient(1200px 400px at 80% -10%, var(--noche-2), var(--noche));color:#fff;position:relative;overflow:hidden}
+#estrellas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;position:relative}
+.marca{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none}
+.marca svg{width:38px;height:38px}
+.top a.cta-mini{font-weight:800;font-size:15px;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:999px;text-decoration:none}
+.hero{position:relative;padding:28px 0 44px;display:grid;gap:18px;max-width:720px}
+.hero .eyebrow{color:var(--oro);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:800}
+.hero p{font-size:19px;color:#d8def2;margin:0;max-width:60ch}
+.pasos{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;padding:0;list-style:none}
+.pasos li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 12px;font-size:15px}
+.pasos b{color:var(--oro);margin-right:4px}
+
+/* Filtros */
+.filtros{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linea)}
+.filtros .wrap{display:grid;gap:10px;padding-top:12px;padding-bottom:12px}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fila label.t{font-weight:800;font-size:14px;color:var(--gris);margin-right:4px}
+.chip{border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:6px 12px;font:600 15px var(--body);cursor:pointer;color:var(--tinta)}
+.chip[aria-pressed="true"]{background:var(--noche);border-color:var(--noche);color:#fff}
+#buscar{flex:1;min-width:180px;border:1.5px solid var(--linea);border-radius:12px;padding:9px 12px;font:16px var(--body);background:#fff}
+
+/* Cuerpo */
+main .wrap{display:grid;grid-template-columns:1fr 330px;grid-template-rows:auto 1fr;gap:20px 28px;padding-top:24px;padding-bottom:40px;align-items:start}
+main .wrap > section{grid-column:1;grid-row:1 / span 2}
+.promo{grid-column:2;grid-row:1}
+aside.carta{grid-column:2;grid-row:2}
+@media (max-width:900px){main .wrap{grid-template-columns:1fr;grid-template-rows:none}
+  main .wrap > section,.promo,aside.carta{grid-column:1;grid-row:auto}
+  .promo{order:-1}}
+.promo{background:#fff;border:1px solid var(--linea);border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(22,34,74,.08)}
+.promo img{display:block;width:100%;height:auto}
+.promo .info{padding:14px 16px 16px;display:grid;gap:8px}
+.promo .info p{margin:0;font-size:15px}
+.promo .tel{display:block;text-align:center;background:#1f9d55;color:#fff;font:800 20px var(--display);border-radius:12px;padding:10px;text-decoration:none;font-variant-numeric:tabular-nums}
+#verCarta{display:none}
+@media (max-width:900px){#verCarta{display:block;position:fixed;right:14px;bottom:14px;z-index:15;background:var(--noche);color:#fff;border-radius:999px;padding:12px 18px;font:800 15px var(--body);text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}}
+.contador{color:var(--gris);font-size:15px;margin:0 0 12px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.ficha{background:#fff;border:1px solid var(--linea);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ilus{height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff}
+.ilus svg{width:56px;height:56px;opacity:.95}
+.ilus .edad{font-family:var(--display);font-weight:800;font-size:15px;background:rgba(0,0,0,.18);padding:4px 10px;border-radius:999px}
+.cuerpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cuerpo h3{font-size:21px}
+.meta{font-size:14px;color:var(--gris)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;background:#f1ece2;border-radius:999px;padding:3px 9px}
+.consejo{font-size:15px;background:#fff8e3;border-left:3px solid var(--oro);padding:8px 10px;border-radius:0 8px 8px 0;margin:0}
+.consejo b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#8a6a10}
+.acciones{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.btn{flex:1;text-align:center;border-radius:12px;padding:10px 12px;font:800 15px var(--body);cursor:pointer;text-decoration:none;border:0}
+.btn.amz{background:var(--oro);color:#2b2100}
+.btn.quiero{background:#eef1fa;color:var(--noche)}
+.btn.quiero[aria-pressed="true"]{background:var(--verde);color:#fff}
+.vacio{padding:30px;text-align:center;color:var(--gris);border:1px dashed var(--linea);border-radius:16px}
+
+/* Carta */
+aside.carta{position:sticky;top:120px;background:#fff;border:1px solid var(--linea);border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(22,34,74,.08);display:grid;gap:12px}
+@media (max-width:900px){aside.carta{position:static}}
+.carta h2{font-size:26px;color:var(--noche)}
+.carta label{font-weight:800;font-size:14px;color:var(--gris)}
+.carta input{width:100%;border:1.5px solid var(--linea);border-radius:10px;padding:9px 11px;font:16px var(--body)}
+.carta ol{margin:0;padding-left:22px;display:grid;gap:4px;min-height:24px}
+.carta ol li button{border:0;background:none;color:var(--rojo);cursor:pointer;font-weight:800;margin-left:6px}
+.carta .nada{color:var(--gris);font-size:15px;margin:0}
+.carta .botones{display:grid;gap:8px}
+.btn.wa{background:#1f9d55;color:#fff}
+.btn.sec{background:#eef1fa;color:var(--noche)}
+.aviso-mini{font-size:13px;color:var(--gris);margin:0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--noche);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:20}
+
+/* Mundo Sabio */
+section.centro{background:var(--noche);color:#fff}
+section.centro .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding-top:40px;padding-bottom:40px}
+@media (max-width:800px){section.centro .wrap{grid-template-columns:1fr}}
+.centro h2{font-size:clamp(28px,4vw,40px)}
+.centro p{color:#d8def2;max-width:60ch}
+.taller{background:#fff;color:var(--tinta);border-radius:18px;padding:20px;display:grid;gap:10px;border-top:6px solid var(--rojo)}
+.taller h3{font-size:26px;color:var(--rojo)}
+.taller ul{margin:0;padding-left:20px}
+.btn.rojo{background:var(--rojo);color:#fff;display:block}
+
+footer{padding:26px 0 40px;font-size:14px;color:var(--gris)}
+footer .wrap{display:grid;gap:8px}
+footer strong{color:var(--tinta)}
+
+@media print{
+  header.cielo,.filtros,main .contador,.rejilla,section.centro,footer,.promo,#verCarta,.carta .botones,.carta label,.carta input,.carta ol li button{display:none!important}
+  main .wrap{display:block}
+  aside.carta{box-shadow:none;border:2px solid var(--noche);position:static}
+  .solo-print{display:block!important}
+}
+.solo-print{display:none;font-family:var(--display);font-size:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="cielo">
+  <canvas id="estrellas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="top">
+      <a class="marca" href="#">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f2b632"/><path d="M12 25c2-6 6-9 8-9s6 3 8 9" stroke="#16224a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="15" cy="15" r="2" fill="#16224a"/><circle cx="25" cy="15" r="2" fill="#16224a"/></svg>
+        <span id="nombreCentro">Mundo Sabio</span>
+      </a>
+      <a class="cta-mini" href="#centro">Taller de Navidad</a>
+    </div>
+    <div class="hero">
+      <span class="eyebrow">Carta a los Reyes · Guía de juguetes</span>
+      <h1>Juguetes que ayudan a crecer</h1>
+      <p>Los juegos que usamos y recomendamos las terapeutas de Mundo Sabio. Filtra por lo que quieres que trabaje tu hijo o hija y por su edad, y haz la carta a los Reyes en un minuto.</p>
+      <ol class="pasos">
+        <li><b>1</b>Elige qué quieres trabajar</li>
+        <li><b>2</b>Añade juguetes a la carta</li>
+        <li><b>3</b>Envíala por WhatsApp o imprímela</li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<div class="filtros">
+  <div class="wrap">
+    <div class="fila" id="filaHab" role="group" aria-label="Qué quieres trabajar"><label class="t">Trabaja:</label></div>
+    <div class="fila" id="filaEdad" role="group" aria-label="Edad"><label class="t">Edad:</label></div>
+    <div class="fila"><input id="buscar" type="search" placeholder="Busca un juego por nombre…" aria-label="Buscar juego"></div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section aria-label="Juguetes">
+      <p class="contador" id="contador"></p>
+      <div class="rejilla" id="rejilla"></div>
+    </section>
+
+    <div class="promo" aria-label="Taller de Navidad de Mundo Sabio">
+      <img src="taller-navidad.webp" width="600" height="612" alt="Cartel del Taller Navideño Mundo Sabio: decoración de galletas de jengibre y manualidades, 23 y 30 de diciembre, de 3 a 12 años, 15 € por niño, plazas limitadas.">
+      <div class="info">
+        <p><strong>Taller Navideño · 23 y 30 de diciembre.</strong> Plazas limitadas.</p>
+        <p>Información e inscripciones:</p>
+        <a class="tel" aria-label="Escribir por WhatsApp al 616 292 735" href="https://wa.me/34616292735?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Taller%20Navide%C3%B1o%20de%20Mundo%20Sabio%20%2823%20y%2030%20de%20diciembre%29." target="_blank" rel="noopener">WhatsApp 616 292 735</a>
+      </div>
+    </div>
+
+    <aside class="carta" id="carta" aria-label="Mi carta a los Reyes">
+      <h2>Mi carta a los Reyes</h2>
+      <p class="solo-print" id="printTitulo"></p>
+      <div>
+        <label for="nombreNino">Nombre (opcional, no se envía a ningún sitio)</label>
+        <input id="nombreNino" type="text" placeholder="Ej.: Lucía">
+      </div>
+      <ol id="listaCarta"></ol>
+      <p class="nada" id="cartaVacia">Todavía no has elegido ningún juguete. Pulsa «Lo quiero» en los que te gusten.</p>
+      <div class="botones">
+        <button class="btn wa" id="btnWa" type="button">Enviar por WhatsApp</button>
+        <button class="btn sec" id="btnCopiar" type="button">Copiar la lista</button>
+        <button class="btn sec" id="btnImprimir" type="button">Imprimir la carta</button>
+      </div>
+      <p class="aviso-mini">La carta se guarda solo en este móvil u ordenador.</p>
+    </aside>
+  </div>
+</main>
+
+<section class="centro" id="centro">
+  <div class="wrap">
+    <div>
+      <h2>¿No sabes qué le conviene?</h2>
+      <p>Cada niño es distinto. Si quieres que una terapeuta te oriente sobre qué juegos encajan con tu hijo o hija, coméntaselo en tu próxima sesión en Mundo Sabio.</p>
+    </div>
+    <div class="taller">
+      <h3>Taller de Navidad</h3>
+      <ul>
+        <li><strong>23 y 30 de diciembre</strong></li>
+        <li>De 3 a 12 años, en grupos por edades cercanas</li>
+        <li>Plazas limitadas</li>
+      </ul>
+      <p style="margin:0"><strong>Apúntate con las terapeutas en el centro o por WhatsApp al 616 292 735.</strong></p>
+      <a class="btn rojo" href="https://wa.me/34616292735?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Taller%20Navide%C3%B1o%20de%20Mundo%20Sabio%20%2823%20y%2030%20de%20diciembre%29." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>En calidad de Afiliado de Amazon, Mundo Sabio obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables.</strong> A ti no te cuesta nada más: el precio es el mismo.</p>
+    <p>Las edades son orientativas. Estas recomendaciones son sugerencias de juego, no un tratamiento: no sustituyen la valoración de un profesional.</p>
+    <p>© <span id="anio"></span> Mundo Sabio</p>
+  </div>
+</footer>
+<a id="verCarta" href="#carta">Mi carta (<span id="nCarta">0</span>)</a>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===================== CONFIGURACIÓN (cambiar solo esto) ===================== */
+var CONFIG = {
+  tagAfiliado: '',   // ID de Afiliados de Amazon de María, p. ej. 'xxxxx-21'. Vacío = enlaces sin afiliado
+  urlWeb: 'https://fernandotunezlp-cmd.github.io/guia-reyes/'       // URL pública de esta guía (para el mensaje de WhatsApp). Vacío = la actual
+};
+/* ============================================================================ */
+
+var HAB = {
+  lenguaje:  {n:'Lenguaje', c:'#c8423b'},
+  atencion:  {n:'Atención', c:'#2f6fd6'},
+  memoria:   {n:'Memoria', c:'#7b4ea3'},
+  logica:    {n:'Razonamiento', c:'#1f8a8a'},
+  motricidad:{n:'Motricidad fina', c:'#d9822b'},
+  social:    {n:'Turnos y emociones', c:'#2f8f6b'},
+  lectura:   {n:'Letras y números', c:'#b8417a'},
+  soplo:     {n:'Soplo y boca', c:'#3a7bbf'}
+};
+var EDADES = [{k:'3', n:'3–5 años', min:3, max:5},{k:'6', n:'6–8 años', min:6, max:8},{k:'9', n:'9–12 años', min:9, max:12}];
+
+// edad = edad mínima recomendada por el fabricante. q = búsqueda en Amazon.
+// Para un producto concreto, pon asin:'B0XXXXXXX' (lo ves en la URL de Amazon) y se enlaza directo.
+var JUEGOS = [
+ {n:'Lince', edad:4, jug:'2–6 jugadores', hab:['atencion','lenguaje'], q:'Lince juego Educa', tip:'Antes de buscar, nombrad juntos el dibujo: así trabajáis vocabulario además de atención.'},
+ {n:'Dobble Kids', edad:4, jug:'2–5 jugadores', hab:['atencion','lenguaje'], q:'Dobble Kids', tip:'Empezad sin prisa y sin puntos. La velocidad llega sola.'},
+ {n:'Mi primer frutal (HABA)', edad:3, jug:'1–4 jugadores', hab:['social','lenguaje'], q:'Mi primer frutal HABA', tip:'Juego cooperativo: todos ganan o pierden juntos. Ideal para niños a los que les cuesta perder.'},
+ {n:'El monstruo de colores. El juego', edad:4, jug:'2–5 jugadores', hab:['social','lenguaje'], q:'El monstruo de colores juego de mesa', tip:'Usadlo para poner nombre a lo que sentís en el día a día, no solo al jugar.'},
+ {n:'Hoot Owl Hoot! (cooperativo)', edad:4, jug:'2–4 jugadores', hab:['social','logica'], q:'Hoot Owl Hoot juego cooperativo', tip:'Pensad en voz alta qué búho mover: es planificación compartida.'},
+ {n:'Speed Cups', edad:6, jug:'2–4 jugadores', hab:['atencion','motricidad'], q:'Speed Cups juego', tip:'Si se frustra, jugad primero a copiar la carta sin campana.'},
+ {n:'Rush Hour Junior', edad:5, jug:'1 jugador', hab:['logica','atencion'], q:'Rush Hour Junior ThinkFun', tip:'Dejad que se equivoque y vuelva atrás: aprender a corregir también es el objetivo.'},
+ {n:'Camelot Jr. (SmartGames)', edad:4, jug:'1 jugador', hab:['logica'], q:'Camelot Jr SmartGames', tip:'Retos ordenados de fácil a difícil: celebrad cada nivel superado.'},
+ {n:'Tangram de madera', edad:4, jug:'1–2 jugadores', hab:['logica','motricidad'], q:'tangram madera niños', tip:'Empezad poniendo las piezas encima del modelo a tamaño real.'},
+ {n:'Cortex Challenge Kids', edad:6, jug:'2–6 jugadores', hab:['memoria','logica','atencion'], q:'Cortex Challenge Kids', tip:'Separad las cartas por tipo de reto y jugad solo con las que más le cuesten.'},
+ {n:'Story Cubes', edad:6, jug:'1 o más', hab:['lenguaje','memoria'], q:'Rory Story Cubes', tip:'Tres dados bastan para empezar. Pedid un principio, un problema y un final.'},
+ {n:'¿Adivina quién?', edad:6, jug:'2 jugadores', hab:['lenguaje','logica'], q:'Adivina quien Hasbro', tip:'Ayudad a formular preguntas completas: «¿Tu personaje lleva gafas?».'},
+ {n:'Pictureka', edad:6, jug:'2 o más', hab:['atencion','lenguaje'], q:'Pictureka juego', tip:'Describid el objeto en vez de nombrarlo para que el otro lo encuentre.'},
+ {n:'Halli Galli', edad:6, jug:'2–6 jugadores', hab:['atencion','lectura'], q:'Halli Galli juego', tip:'Contad en voz alta las frutas: cálculo rápido hasta cinco sin darse cuenta.'},
+ {n:'UNO Junior', edad:3, jug:'2–4 jugadores', hab:['social','atencion'], q:'UNO Junior', tip:'Buen primer juego de cartas para practicar esperar el turno y aceptar normas.'},
+ {n:'Jenga', edad:6, jug:'1 o más', hab:['motricidad','social'], q:'Jenga clásico', tip:'Pedid que saque las piezas con una sola mano y despacio.'},
+ {n:'Operación', edad:6, jug:'1 o más', hab:['motricidad','atencion'], q:'Operacion juego Hasbro', tip:'Ideal para la pinza fina y el control del pulso.'},
+ {n:'Cuentas de madera para ensartar', edad:3, jug:'1 jugador', hab:['motricidad','logica'], q:'cuentas madera ensartar niños', tip:'Haced series de colores (rojo, azul, rojo…) y que continúe el patrón.'},
+ {n:'Plastilina Play-Doh (pack)', edad:3, jug:'1 o más', hab:['motricidad','lenguaje'], q:'Play-Doh pack plastilina', tip:'Haced churros y bolitas: fortalecen la mano antes de escribir.'},
+ {n:'Letras magnéticas y pizarra', edad:3, jug:'1 o más', hab:['lectura','lenguaje'], q:'letras magneticas niños pizarra minusculas', tip:'Empezad por las letras de su nombre y por sonidos, no por el nombre de la letra.'},
+ {n:'Regletas de Cuisenaire', edad:4, jug:'1 jugador', hab:['lectura','logica'], q:'regletas Cuisenaire', tip:'Primero construid y comparad; los números llegan después.'},
+ {n:'Juego de soplo con pelota', edad:3, jug:'1 jugador', hab:['soplo'], q:'juego soplo pelota flotante niños', tip:'Soplo largo y suave. Mejor ratos cortos varias veces al día.'},
+ {n:'Lotto de sonidos', edad:3, jug:'1–4 jugadores', hab:['lenguaje','atencion'], q:'loto sonoro juego niños', tip:'Escuchad el sonido con los ojos cerrados antes de buscar la imagen.'},
+ {n:'Dixit', edad:8, jug:'3–6 jugadores', hab:['lenguaje','social'], q:'Dixit juego de mesa', tip:'Muy bueno para expresar ideas y entender lo que el otro quiere decir.'},
+ {n:'Ubongo', edad:8, jug:'1–4 jugadores', hab:['logica','atencion'], q:'Ubongo juego de mesa', tip:'Quitad el reloj de arena las primeras partidas.'},
+ {n:'Érase una vez', edad:8, jug:'2–6 jugadores', hab:['lenguaje','memoria'], q:'Erase una vez juego cartas cuentos', tip:'Inventad juntos el cuento. Respetar el turno de palabra es parte del juego.'},
+ {n:'Memory clásico', edad:3, jug:'1–8 jugadores', hab:['memoria','lenguaje'], q:'Memory Ravensburger clasico', tip:'Empezad con 6 parejas y nombrad cada dibujo al darle la vuelta.'},
+ {n:'Tic Tac Boum Junior', edad:5, jug:'2–6 jugadores', hab:['lenguaje','atencion'], q:'Tic Tac Boum Junior', tip:'Si se bloquea, dadle una pista con el sonido inicial de la palabra.'},
+ {n:'Scrabble Junior', edad:5, jug:'2–4 jugadores', hab:['lectura','lenguaje'], q:'Scrabble Junior', tip:'Usad la cara con palabras dibujadas hasta que lea con soltura.'},
+ {n:'Boggle', edad:8, jug:'1 o más', hab:['lectura','lenguaje'], q:'Boggle juego', tip:'Valen las palabras de dos letras al principio: lo importante es atreverse.'},
+ {n:'Tarjetas de emociones', edad:3, jug:'1 o más', hab:['social','lenguaje'], q:'tarjetas emociones niños', tip:'Imitad la cara de la tarjeta delante del espejo y contad cuándo os sentisteis así.'},
+ {n:'Bandido (cooperativo)', edad:6, jug:'1–4 jugadores', hab:['social','logica'], q:'Bandido Helvetiq juego', tip:'Juego cooperativo y de partidas cortas, muy bueno para tolerar la frustración.'},
+ {n:'Virus!', edad:8, jug:'2–6 jugadores', hab:['social','atencion'], q:'Virus juego cartas Tranjis', tip:'Buen juego para practicar ganar y perder con deportividad.'},
+ {n:'Fantasma Blitz', edad:8, jug:'2–8 jugadores', hab:['atencion','logica'], q:'Fantasma Blitz juego', tip:'Exige frenar el primer impulso: pensad antes de coger.'},
+ {n:'Sushi Go!', edad:8, jug:'2–5 jugadores', hab:['memoria','lectura'], q:'Sushi Go juego cartas', tip:'Contad los puntos entre todos al final de cada ronda: cálculo mental en contexto.'},
+ {n:'Timeline', edad:8, jug:'2–8 jugadores', hab:['memoria','logica'], q:'Timeline juego cartas', tip:'Hablad de por qué creéis que algo vino antes o después.'},
+ {n:'Rummikub', edad:7, jug:'2–4 jugadores', hab:['lectura','logica'], q:'Rummikub original', tip:'Las primeras partidas, jugad con las fichas a la vista y ayudándoos.'},
+ {n:'Kingdomino', edad:8, jug:'2–4 jugadores', hab:['logica','lectura'], q:'Kingdomino juego de mesa', tip:'Muy bueno para planificar y para multiplicar casillas por coronas.'},
+ {n:'IQ Puzzler Pro (SmartGames)', edad:6, jug:'1 jugador', hab:['logica','atencion'], q:'IQ Puzzler Pro SmartGames', tip:'Viaja bien: perfecto para esperas y trayectos.'},
+ {n:'Ajedrez para niños', edad:6, jug:'2 jugadores', hab:['logica','atencion'], q:'ajedrez niños aprender', tip:'Aprended una pieza cada día y jugad minipartidas solo con peones.'},
+ {n:'Cubo de Rubik', edad:8, jug:'1 jugador', hab:['logica','memoria'], q:'cubo Rubik original 3x3', tip:'Aprended una cara primero con un tutorial: la constancia es el premio.'},
+ {n:'Bloques lógicos de madera', edad:3, jug:'1 o más', hab:['logica','lenguaje'], q:'bloques logicos madera', tip:'Clasificad por color, forma y tamaño, y decid en voz alta el criterio.'},
+ {n:'Bloques magnéticos de construcción', edad:3, jug:'1 o más', hab:['logica','motricidad'], q:'bloques magneticos construccion niños', tip:'Construid primero en plano y luego en vertical: visión espacial en dos pasos.'},
+ {n:'Kapla', edad:4, jug:'1 o más', hab:['motricidad','logica'], q:'Kapla 200 piezas', tip:'Proponed retos: la torre más alta, un puente, una casa para un muñeco.'},
+ {n:'LEGO Classic caja creativa', edad:4, jug:'1 o más', hab:['motricidad','logica'], q:'LEGO Classic caja creativa', tip:'Pedid que os explique lo que ha construido: también es lenguaje.'},
+ {n:'Cuentas para planchar (Hama)', edad:5, jug:'1 jugador', hab:['motricidad','atencion'], q:'Hama beads cuentas planchar kit', tip:'Pinza fina y atención sostenida. El planchado lo hace un adulto.'},
+ {n:'Juego de pinzas y pompones', edad:3, jug:'1 jugador', hab:['motricidad','logica'], q:'juego pinzas pompones clasificar montessori', tip:'Clasificad pompones por colores con pinzas: fortalece la mano para el lápiz.'},
+ {n:'Juego de pesca magnético', edad:3, jug:'1–4 jugadores', hab:['motricidad','social'], q:'juego pesca magnetico madera niños', tip:'Nombrad el color o el animal de cada pez que pesquéis.'},
+ {n:'Kit de costura para niños', edad:6, jug:'1 jugador', hab:['motricidad','atencion'], q:'kit costura fieltro niños', tip:'Empezad con agujas de plástico y fieltro grueso.'},
+ {n:'Matasuegras (pack)', edad:3, jug:'1 o más', hab:['soplo'], q:'matasuegras pack fiesta', tip:'Soplad para estirarlo del todo y mantenerlo unos segundos.'},
+ {n:'Pomperos de jabón', edad:3, jug:'1 o más', hab:['soplo'], q:'pomperos burbujas niños pack', tip:'Pompas grandes con soplo lento, pequeñas con soplo rápido: jugad a alternar.'},
+ {n:'Juego de fútbol de soplo', edad:4, jug:'2 jugadores', hab:['soplo','social'], q:'juego futbol soplo pajitas', tip:'Labios redondeados alrededor de la pajita y soplo dirigido.'},
+ {n:'Letras de lija Montessori', edad:3, jug:'1 jugador', hab:['lectura','motricidad'], q:'letras lija Montessori minusculas', tip:'Repasad la letra con el dedo mientras decís su sonido.'},
+ {n:'Ábaco de madera', edad:3, jug:'1 jugador', hab:['lectura','motricidad'], q:'abaco madera niños', tip:'Contad moviendo cada bola con un dedo, una a una.'},
+ {n:'Reloj de aprendizaje de madera', edad:4, jug:'1 jugador', hab:['lectura','logica'], q:'reloj aprendizaje madera niños', tip:'Relacionad las horas con rutinas: comer, baño, dormir.'},
+ {n:'Kit de experimentos científicos', edad:8, jug:'1 o más', hab:['logica','lectura'], q:'kit experimentos cientificos niños 8 años', tip:'Que lea él o ella las instrucciones: lectura con un objetivo claro.'}
+];
+
+var ICONOS = {
+  lenguaje:'<path d="M8 12h40v26H24l-10 9v-9H8z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="20" cy="25" r="3" fill="#fff"/><circle cx="28" cy="25" r="3" fill="#fff"/><circle cx="36" cy="25" r="3" fill="#fff"/>',
+  atencion:'<circle cx="28" cy="28" r="18" fill="none" stroke="#fff" stroke-width="4"/><circle cx="28" cy="28" r="10" fill="none" stroke="#fff" stroke-width="4"/><circle cx="28" cy="28" r="3" fill="#fff"/>',
+  memoria:'<rect x="8" y="12" width="16" height="22" rx="3" fill="#fff"/><rect x="20" y="18" width="16" height="22" rx="3" fill="none" stroke="#fff" stroke-width="4"/><rect x="32" y="24" width="16" height="22" rx="3" fill="#fff" opacity=".7"/>',
+  logica:'<path d="M10 10h16v8a4 4 0 1 0 8 0v-8h12v16h-8a4 4 0 1 0 0 8h8v12H10z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>',
+  motricidad:'<path d="M18 46V20a4 4 0 0 1 8 0v12M26 30V14a4 4 0 0 1 8 0v18M34 30V18a4 4 0 0 1 8 0v18c0 8-5 12-12 12h-4c-5 0-8-3-10-7l-6-10a4 4 0 0 1 7-4l3 5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  social:'<circle cx="19" cy="20" r="7" fill="#fff"/><circle cx="37" cy="20" r="7" fill="none" stroke="#fff" stroke-width="4"/><path d="M6 46c1-9 6-14 13-14s12 5 13 14M26 46c1-9 5-14 11-14s11 5 12 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+  lectura:'<text x="6" y="40" font-family="Baloo 2, sans-serif" font-weight="800" font-size="28" fill="#fff">a1</text>',
+  soplo:'<circle cx="38" cy="22" r="8" fill="#fff"/><path d="M8 30c6 0 6-4 12-4s6 4 12 4M8 40c6 0 6-4 12-4s6 4 12 4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
+};
+
+function enlace(j){
+  var t = CONFIG.tagAfiliado ? encodeURIComponent(CONFIG.tagAfiliado) : '';
+  if (j.asin) return 'https://www.amazon.es/dp/' + j.asin + (t ? '?tag=' + t : '');
+  return 'https://www.amazon.es/s?k=' + encodeURIComponent(j.q) + (t ? '&tag=' + t : '');
+}
+function lee(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function graba(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+var estado = {hab:null, edad:null, texto:''};
+var carta = []; try { carta = JSON.parse(lee('ms-carta') || '[]'); } catch(e) { carta = []; }
+
+function chips(){
+  var fh = document.getElementById('filaHab');
+  Object.keys(HAB).forEach(function(k){
+    var b = document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=HAB[k].n;
+    b.setAttribute('aria-pressed','false'); b.dataset.k=k;
+    b.onclick=function(){ estado.hab = estado.hab===k?null:k; marca(fh,estado.hab); pinta(); };
+    fh.appendChild(b);
+  });
+  var fe = document.getElementById('filaEdad');
+  EDADES.forEach(function(e){
+    var b = document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=e.n;
+    b.setAttribute('aria-pressed','false'); b.dataset.k=e.k;
+    b.onclick=function(){ estado.edad = estado.edad===e.k?null:e.k; marca(fe,estado.edad); pinta(); };
+    fe.appendChild(b);
+  });
+}
+function marca(fila,k){ fila.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.k===k?'true':'false'); }); }
+
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+
+function pinta(){
+  var r = document.getElementById('rejilla'); r.innerHTML='';
+  var rango = EDADES.filter(function(e){return e.k===estado.edad})[0];
+  var lista = JUEGOS.filter(function(j){
+    if (estado.hab && j.hab.indexOf(estado.hab)<0) return false;
+    if (rango && (j.edad > rango.max)) return false;          // apto si su edad mínima entra en el rango
+    if (rango && rango.min>=9 && j.edad<5) return false;      // a 9–12 no mostrar juegos de bebé
+    if (estado.texto && norm(j.n).indexOf(norm(estado.texto))<0) return false;
+    return true;
+  });
+  document.getElementById('contador').textContent = lista.length + (lista.length===1?' juego':' juegos');
+  if (!lista.length){ r.innerHTML='<div class="vacio">No hay juegos con esos filtros. Prueba a quitar alguno.</div>'; return; }
+  lista.forEach(function(j){
+    var h = HAB[j.hab[0]];
+    var en = carta.indexOf(j.n)>=0;
+    var f = document.createElement('article'); f.className='ficha';
+    f.innerHTML =
+      '<div class="ilus" style="background:'+h.c+'"><svg viewBox="0 0 56 56" aria-hidden="true">'+ICONOS[j.hab[0]]+'</svg><span class="edad">+'+j.edad+' años</span></div>'+
+      '<div class="cuerpo"><h3></h3><div class="meta">'+j.jug+'</div>'+
+      '<div class="tags">'+j.hab.map(function(k){return '<span class="tag">'+HAB[k].n+'</span>'}).join('')+'</div>'+
+      '<p class="consejo"><b>Consejo de la terapeuta</b></p>'+
+      '<div class="acciones"><a class="btn amz" target="_blank" rel="sponsored noopener" href="'+enlace(j)+'">Ver en Amazon</a>'+
+      '<button type="button" class="btn quiero" aria-pressed="'+en+'">'+(en?'En la carta ✓':'Lo quiero')+'</button></div></div>';
+    f.querySelector('h3').textContent=j.n;
+    f.querySelector('.consejo').appendChild(document.createTextNode(j.tip));
+    f.querySelector('.quiero').onclick=function(){ alterna(j.n); };
+    r.appendChild(f);
+  });
+}
+
+function alterna(n){
+  var i = carta.indexOf(n);
+  if (i>=0) carta.splice(i,1); else carta.push(n);
+  graba('ms-carta', JSON.stringify(carta));
+  pinta(); pintaCarta();
+  if (i<0) toast('Añadido a la carta');
+}
+function pintaCarta(){
+  var ol = document.getElementById('listaCarta'); ol.innerHTML='';
+  carta.forEach(function(n){
+    var li=document.createElement('li'); li.textContent=n;
+    var b=document.createElement('button'); b.type='button'; b.textContent='quitar'; b.setAttribute('aria-label','Quitar '+n);
+    b.onclick=function(){alterna(n)}; li.appendChild(b); ol.appendChild(li);
+  });
+  document.getElementById('cartaVacia').style.display = carta.length?'none':'block';
+  document.getElementById('nCarta').textContent = carta.length;
+  var nom = document.getElementById('nombreNino').value.trim();
+  document.getElementById('printTitulo').textContent = 'Queridos Reyes Magos: este año ' + (nom||'me') + (nom?' os pide':' gustaría') + '…';
+}
+function textoCarta(){
+  var nom = document.getElementById('nombreNino').value.trim();
+  var t = 'Carta a los Reyes' + (nom ? ' de ' + nom : '') + ':\n';
+  carta.forEach(function(n,i){ var j=JUEGOS.filter(function(x){return x.n===n})[0]; t += (i+1)+'. '+n+(j?' → '+enlace(j):'')+'\n'; });
+  t += '\nGuía de juguetes de Mundo Sabio: ' + (CONFIG.urlWeb || location.href.split('#')[0]);
+  return t;
+}
+function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(function(){t.style.display='none'},1800); }
+
+document.getElementById('btnWa').onclick=function(){
+  if(!carta.length){toast('Primero elige algún juguete');return;}
+  var a=document.createElement('a'); a.href='https://wa.me/?text='+encodeURIComponent(textoCarta()); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
+};
+document.getElementById('btnCopiar').onclick=function(){
+  if(!carta.length){toast('Primero elige algún juguete');return;}
+  var txt=textoCarta();
+  try{ navigator.clipboard.writeText(txt).then(function(){toast('Lista copiada')},function(){fallbackCopia(txt)}); }catch(e){ fallbackCopia(txt); }
+};
+function fallbackCopia(txt){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');toast('Lista copiada')}catch(e){toast('No se pudo copiar')} ta.remove(); }
+document.getElementById('btnImprimir').onclick=function(){
+  if(!carta.length){toast('Primero elige algún juguete');return;}
+  pintaCarta(); try{ window.print(); }catch(e){ toast('Abre la guía en el navegador para imprimir'); }
+};
+document.getElementById('nombreNino').addEventListener('input',function(){ graba('ms-nombre',this.value); pintaCarta(); });
+document.getElementById('nombreNino').value = lee('ms-nombre') || '';
+document.getElementById('buscar').addEventListener('input',function(){ estado.texto=this.value.trim(); pinta(); });
+
+document.getElementById('anio').textContent = new Date().getFullYear();
+
+/* Cielo estrellado */
+(function(){
+  var c=document.getElementById('estrellas'), x=c.getContext('2d');
+  function dib(){ var w=c.width=c.offsetWidth, h=c.height=c.offsetHeight; x.clearRect(0,0,w,h);
+    var n=Math.round(w*h/9000); for(var i=0;i<n;i++){ var r=Math.random()*1.4+.3; x.globalAlpha=Math.random()*.6+.25; x.fillStyle='#fff'; x.beginPath(); x.arc(Math.random()*w,Math.random()*h,r,0,7); x.fill(); }
+    // estrella de Oriente
+    x.globalAlpha=1; x.fillStyle='#f2b632'; var sx=w*.86, sy=h*.28; x.beginPath();
+    for(var k=0;k<10;k++){ var rr=k%2?6:18, a=Math.PI/5*k-Math.PI/2; x.lineTo(sx+Math.cos(a)*rr, sy+Math.sin(a)*rr); } x.closePath(); x.fill();
+    x.globalAlpha=.25; x.beginPath(); x.moveTo(sx,sy); x.lineTo(sx-w*.25,h); x.lineTo(sx-w*.18,h); x.closePath(); x.fill();
+  }
+  dib(); addEventListener('resize',dib);
+})();
+
+chips(); pinta(); pintaCarta();
+</script>
+</body>
+</html>
